@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Japflix</title>
+
+  <!-- Bootstrap local -->
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome para estrellas -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <!-- Tus estilos -->
+  <link href="css/style.css" rel="stylesheet" />
+
+  <!-- Fallback por si tu style.css no define .checked -->
+  <style>
+    .fa-star, .fa-star-o { font-size: 1.1rem; }
+    .checked { color: orange; }
+    .offcanvas-top { border-bottom: 1px solid rgba(255,255,255,.15); }
+  </style>
+</head>
+<body class="bg-dark text-white">
+
+  <main>
+    <section class="container text-center py-4">
+      <h1 class="fw-light mb-3">
+        <img src="img/japflix.png" alt="Japflix" style="max-width:220px;height:auto" />
+      </h1>
+
+      <div class="row justify-content-center g-2">
+        <div class="col-12 col-md-7">
+          <input id="inputBuscar" type="search" class="form-control" placeholder="Buscar por título, género, tagline u overview..." />
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <button id="btnBuscar" class="btn btn-primary">Buscar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <ul id="lista" class="list-group"></ul>
+    </section>
+  </main>
+
+  <!-- Offcanvas superior (detalle de la película) -->
+  <div class="offcanvas offcanvas-top text-bg-dark" tabindex="-1" id="movieCanvas" aria-labelledby="movieCanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="movieCanvasLabel">Título</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p id="movieOverview" class="mb-2"></p>
+      <p class="mb-3"><strong>Géneros:</strong> <span id="movieGenres">—</span></p>
+
+      <!-- Botón con desplegable requerido -->
+      <div class="dropup">
+        <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          Más info
+        </button>
+        <ul class="dropdown-menu dropdown-menu-dark">
+          <li><span class="dropdown-item-text">Año: <strong id="infoYear">—</strong></span></li>
+          <li><span class="dropdown-item-text">Duración: <strong id="infoRuntime">—</strong></span></li>
+          <li><span class="dropdown-item-text">Presupuesto: <strong id="infoBudget">—</strong></span></li>
+          <li><span class="dropdown-item-text">Ganancias: <strong id="infoRevenue">—</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted py-4">
+    <small>Sitio educativo - Jóvenes a Programar</small>
+  </footer>
+
+  <!-- Bootstrap bundle local (incluye Popper) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Lógica de la app -->
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

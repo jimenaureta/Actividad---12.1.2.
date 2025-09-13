@@ -1,0 +1,55 @@
+.img-card-fit {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+}
+
+.img-cont {
+    height: 200px;
+    overflow: hidden;
+    background-color: beige;
+}
+
+.card-content{
+    height: 150px;
+    overflow: auto;
+}
+
+main {
+    min-height: calc(100vh - 100px);
+  }
+
+.checked{
+    color: orange;
+}
+
+.offcanvas-top{
+    height: fit-content;
+}
+
+/* --- Fix Offcanvas superior (compatible con Bootstrap ≤5.2) --- */
+.offcanvas-top{
+  /* fondo y texto oscuros */
+  background-color: #212529 !important;
+  color: #fff !important;
+
+  /* altura ajustada al contenido (no 30vh) */
+  height: auto !important;
+  max-height: 60vh;            /* por si el texto es largo */
+  overflow-y: auto;            /* permite scroll si se excede */
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+/* que el botón de cerrar sea visible en fondo oscuro */
+.offcanvas-top .btn-close{ filter: invert(1); }
+
+/* dropdown oscuro dentro del offcanvas */
+.offcanvas-top .dropdown-menu{
+  background-color: #343a40;
+  border-color: rgba(255,255,255,.15);
+}
+.offcanvas-top .dropdown-item-text{ color:#fff; }
+
+/* estrellas */
+.fa-star, .fa-star-o{ font-size:1.1rem; }
+.checked{ color: orange; }
